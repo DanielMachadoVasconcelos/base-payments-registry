@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: base-payments-registry
+
+server:
+  port: 8761
+
+eureka:
+  server:
+    renewal-threshold-update-interval-ms: 60000  # Time in ms to update threshold calculations
+    eviction-interval-timer-in-ms: 60000  # Interval for running eviction checks
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+  instance:
+    prefer-ip-address: false
+    lease-renewal-interval-in-seconds: 5
+    lease-expiration-duration-in-seconds: 10
+
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
