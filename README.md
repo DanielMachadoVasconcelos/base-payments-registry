@@ -26,6 +26,15 @@ The application is configured to run on port 8761 (the default port for Eureka S
 spring:
   application:
     name: base-payments-registry
+  cache:
+    type: redis
+    redis:
+      time-to-live: 30s
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 5s
 
 server:
   port: 8761
@@ -54,6 +63,14 @@ eureka:
 java -jar build/libs/base-payments-registry-0.0.1-SNAPSHOT.jar
 ```
 
+## Testing
+
+The integration tests expect Redis to be available (for example via `docker compose up -d redis`). Once Redis is running locally you can execute:
+
+```bash
+./gradlew test
+```
+
 ## Usage
 
 Once the application is running, you can access the Eureka dashboard at:
@@ -63,6 +80,24 @@ http://localhost:8761
 ```
 
 The dashboard provides information about registered services, their status, and other details.
+
+## Redis-backed Cache
+
+Spring Cloud LoadBalancer now uses Redis as the backing cache. A ready-to-run single-node Redis instance is provided via `compose.yaml`.
+
+### Start Redis locally
+
+```bash
+docker compose up -d redis
+```
+
+This launches a lightweight Redis container that exposes port `6379`. Adjust `REDIS_HOST`, `REDIS_PORT`, or `REDIS_PASSWORD` environment variables if you want to point to a different Redis deployment or secure it.
+
+Stop Redis with:
+
+```bash
+docker compose down
+```
 
 ## Registering Services with Eureka
 
